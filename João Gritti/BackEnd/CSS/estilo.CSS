@@ -1,0 +1,26 @@
+/* Estilo aplicado ao body */
+body {
+    background-color: lightgray;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Estilo aplicado a h1 */
+h1 {
+    color: darkblue;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Estilo aplicado a todos os paragrafos */
+p {
+    color: black;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Estilo especifico para o paragrafo com a classe "destaque" */
+p.destaque {
+    color: red;
+    font-weight: bold;
+}

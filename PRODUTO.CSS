@@ -1,0 +1,47 @@
+body {
+    background-color: #f2f2f2;
+    font-family: Arial, sans-serif;
+
+    /* Centraliza o cartão na página */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.produto {
+    /* Largura e altura fixas */
+    width: 420px;
+    height: 420px;
+
+    /* Estilo do cartão */
+    background-color: white;
+    border: 10px solid #ccc;
+    box-shadow: 5 4px 8px rgba(0, 0, 0, 0.1);
+
+    /* Espaçamento interno */
+    padding: 200px;
+
+    /* Texto centralizado */
+    text-align: center;
+}
+
+.produto img {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.preco {
+    font-weight: bold;
+    color: green;
+    margin: 10px 0;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}

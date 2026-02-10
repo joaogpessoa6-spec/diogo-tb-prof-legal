@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background-color: #333;
+    color: white;
+    padding: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+/* MAIN */
+main {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+}
+
+.coluna {
+    flex: 1;
+    background-color: #e0e0e0;
+    padding: 20px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .coluna {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4.A17.D2.Vários Tipos de CSS</title>
+
+    <style>
+        body{
+            background-color: lightblue;
+        }
+        p.one {
+            border-style: solid;
+            border-width: 5px;
+        }
+      
+        p.two {
+            border-style: solid;
+            border-width: medium;
+            border-color: red;
+        }
+        p.three {
+            border-style: dotted;
+            border-width: 2px;
+            border-color: green;
+        }
+        p.four {
+            border-style: solid;
+            border-width: thick;
+            border-color: red green blue yellow;
+        }
+        p.five {
+            border-style: double;
+            border-width: 15px;
+        }
+        p.six {
+            border-style: double;
+            border-width: thick;
+        }
+        p.seven {
+            border-style: solid;
+            border-width: 2px 10px 4px 20px;
+        }
+        
+        div{
+            border: 1px solid black;
+            /* margin-top: 100px;
+            margin-bottom: 100px;
+            margin-right: 150px;
+            margin-left: 80px; */
+            margin: 100px 80px 150px 100px;
+            background-color: lightcoral;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Olá Senai!</h1>
+    <p>Essas propriedades especificam a largura e estilo das 4 bordas</p>
+    <p class="one">1.) Texto 1</p>
+    <p class="two">2.) Texto 2</p>
+    <p class="three">3.) Texto 3</p>
+    <p class="four">4.) Texto 4</p>
+    <p class="five">5.) Texto 5</p>
+    <p class="six">6.) Texto 6</p>
+    <p class="seven">7.) Texto 7</p>
+
+    <h2>Usando propriedades individuais de margem</h2>
+    <div>
+        Este elemento div tem uma margem de cima de 100px, 
+        direita de 150px, de baixo igual a 100px e da esquerda de 80px
+    </div>
+    <p>outro par</p>
+</body>
+</html>

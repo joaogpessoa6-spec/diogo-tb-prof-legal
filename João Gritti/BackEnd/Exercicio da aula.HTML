@@ -1,0 +1,47 @@
+import sys
+#A única diferença significa é que importamos do PySide6
+from PySide6.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QVBoxLayout
+from PySide6.QtGui import QFont
+from PySide6.QtCore import Qt # Necessário para o alinhamento
+
+# 1.Definir a classe da Janela Principal (Herda de QWidget)
+class MinhaJanela(QWidget):
+def __init__(self):
+    super().__init__()
+    self.setWindowTitle('Exemplo PySide Simples')
+    self.setGeometry(100, 100, 450, 250)
+
+    self.inicial_componentes()
+
+    def inicial_componentes(self):
+    #---RÓTULO (QLabel)---
+    label= QLabel("Olá, PySide!", self)
+    label.setFont(QFont('Arial',24))
+
+    #Centralizando o rótulo
+    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    label.setGeometry(50,50,350,50)
+
+    #---BOTÃO FECHAR (QPushButton)---
+    botao_fechar= QPushButton("Fechar", self)
+    botao_fechar.setFont(QFont('Arial',12))
+
+    # Posiciona o botão (x,y, largura, altura)
+    botao_fechar.setGeometry(150,150,150,40)
+    
+    #CONEXÃO: Conecta o sinal 'clicked' do botao ao método 'close' da janela
+    # A sintaxa de Sinais e Slots é identica ao PyQt5
+    botao_fechar.clicked.connect(self.close)
+
+    #---2.EXECUTAR A APLICAÇÃO---
+    if __name__ == "__main__":
+    #Cria a instancia da QApplication(Obrigatoória)
+    app=QApplication(sys.argv)
+
+    #Cria e Exibe a janela
+    janela_principal= MinhaJanela()
+    Janela_principal.show()
+
+    #Inicial o loop de eventos
+    sys.exit(app.exec())
+

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        form { background-color: #fff; padding: 20px; border-radius: 8px; max-width: 400px; margin: auto; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0 15px 0; border-radius: 5px; border: 1px solid #ccc; }
+        input[type="checkbox"] { width: auto; }
+        input[type="submit"] { background-color: #007bff; color: white; border: none; cursor: pointer; }
+        input[type="submit"]:hover { background-color: #0056b3; }
+        #mensagem { text-align: center; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<form id="formCadastro">
+    <h2>Cadastro de Usuário</h2>
+
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <fieldset>
+        <legend>Informações Pessoais</legend>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </fieldset>
+
+    <label for="idade">Idade:</label>
+    <input type="number" id="idade" name="idade" min="0" max="120">
+
+    <fieldset>
+        <label for="genero">Gênero:</label>
+        <select id="genero" name="genero">
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+            <option value="outro">Outro</option>
+        </select>
+    </fieldset>  
+
+    <input type="checkbox" id="newsletter" name="newsletter">
+    <label for="newsletter">Inscrever-se na newsletter</label>
+
+    <input type="submit" value="Enviar">
+    <p id="mensagem"></p>
+</form>
+
+<script>
+const form = document.getElementById("formCadastro");
+const mensagem = document.getElementById("mensagem");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault(); // evita que a página recarregue
+
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const idade = document.getElementById("idade").value;
+    const genero = document.getElementById("genero").value;
+    const newsletter = document.getElementById("newsletter").checked;
+
+    // Pegar usuários já cadastrados
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    // Verificar se o email já existe
+    const existe = usuarios.some(u => u.email === email);
+    if (existe) {
+        mensagem.style.color = "red";
+        mensagem.innerText = "Este email já está cadastrado!";
+        return;
+    }
+
+    // Adicionar novo usuário
+    usuarios.push({ nome, email, idade, genero, newsletter });
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+    mensagem.style.color = "green";
+    mensagem.innerText = "Cadastro realizado com sucesso!";
+
+    form.reset(); // limpa o formulário
+});
+</script>
+
+</body>
+</html>

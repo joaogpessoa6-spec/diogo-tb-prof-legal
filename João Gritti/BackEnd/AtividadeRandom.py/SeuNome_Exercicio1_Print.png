@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Meu Perfil</title>
+</head>
+<body
+    <!-- Seção de perfil -->
+    <h1>Coloque aqui seu nome</h1>
+    <p>Faça uma breve descrição sobre você</p>
+
+    <h2>Minhas características</h2>
+    <ul>
+        <li>Sou bom quando trabalho em equipe</li>
+        <li>Sou Brasileiro</li>
+        <li>Sou estudante</li>
+    </ul>
+    <h2>Minhas metas para o próximo ano</h2>
+    <ol>
+        <li>Ser um dos melhores alunos</li>
+        <li>Aprender mais sobre a área que estudo</li>
+        <li>Ganhar do coordenador por 7 dias consecutivos</li>
+    </ol>
+
+    <p>Meu site favorito: <a href="https://www.roblox.com/pt/games/87039211657390/PART-5-Arise-Crossover" target="_blank">Crossover do Arise</a></p>
+</body>
+</html> 

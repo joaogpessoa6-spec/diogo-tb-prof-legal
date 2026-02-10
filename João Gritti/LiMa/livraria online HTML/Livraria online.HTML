@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Livraria Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header img {
+      display: block;
+      margin: 0 auto 20px auto;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    nav {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #0056b3;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff6600;
+    }
+
+    section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .livro {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .livro img {
+      border-radius: 6px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 40px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+      margin-top: 50px;
+      padding-top: 10px;
+      border-top: 1px solid #ccc;
+    }
+
+    /* Imagem decorativa entre livros */
+    .decorative-img {
+      display: block;
+      margin: 30px auto;
+      max-width: 200px;
+      opacity: 0.3;
+    }
+
+    /* Formulário estilizado */
+    form label {
+      font-weight: bold;
+    }
+
+    form input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    form button {
+      background-color: #0056b3;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form button:hover {
+      background-color: #ff6600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=60"
+      alt="Livros na estante" />
+  </header>
+
+  <h1>Livraria Online</h1>
+
+  <!-- Formulário de cadastro/login -->
+  <section id="formulario-login">
+    <h2>Faça seu cadastro / login para acessar os livros</h2>
+    <form id="loginForm">
+      <label for="nome">Nome:</label><br />
+      <input type="text" id="nome" name="nome" required /><br />
+
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" name="email" required /><br />
+
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Lista de livros, escondida inicialmente -->
+  <section id="livros" style="display:none;">
+    <p>Bem-vindo à minha livraria! Espero que goste dos livros.</p>
+
+    <h2>Recomendados</h2>
+
+    <!-- Drácula -->
+    <div class="livro">
+      <strong>Drácula</strong><br />
+      <small><em>Espero que goste de ler o livro Drácula</em></small><br /><br />
+      <img width="150" src="https://covers.openlibrary.org/b/id/8225636-L.jpg" alt="Capa de Drácula" /><br /><br />
+      <a href="https://www.ebooksbrasil.org/adobeebook/draculap.pdf" target="_blank">
+        📖 Ler o livro completo (PDF)
+      </a>
+    </div>
+
+    <img class="decorative-img"
+      src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=200&q=50"
+      alt="Decoração livros" />
+
+    <!-- Alice no País das Maravilhas -->
+    <div class="livro">
+      <strong>Alice no País das Maravilhas</strong><br />
+      <small><em>Espero que goste de ler o livro Alice no País das Maravilhas</em></small><br /><br />
+      <img width="150" src="https://covers.openlibrary.org/b/id/8107896-L.jpg"
+        alt="Capa de Alice no País das Maravilhas" /><br /><br />
+      <a href="https://www.ebooksbrasil.org/adobeebook/alice41.pdf" target="_blank">
+        📖 Ler o livro completo (PDF)
+      </a>
+    </div>
+
+    <img class="decorative-img"
+      src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=200&q=50"
+      alt="Decoração livros" />
+
+    <!-- Frankenstein -->
+    <div class="livro">
+      <strong>Frankenstein</strong><br />
+      <small><em>Espero que goste de ler o livro Frankenstein</em></small><br /><br />
+      <img width="150" src="https://covers.openlibrary.org/b/id/10958385-L.jpg"
+        alt="Capa de Frankenstein" /><br /><br />
+      <a href="https://www.ebooksbrasil.org/adobeebook/frankensteinp.pdf" target="_blank">
+        📖 Ler o livro completo (PDF)
+      </a>
+    </div>
+
+    <img class="decorative-img"
+      src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=200&q=50"
+      alt="Decoração livros" />
+
+    <!-- Dom Casmurro -->
+    <div class="livro">
+      <strong>Dom Casmurro</strong><br />
+      <small><em>Espero que goste de ler o livro Dom Casmurro</em></small><br /><br />
+      <img width="150" src="https://covers.openlibrary.org/b/id/8319250-L.jpg" alt="Capa de Dom Casmurro" /><br /><br />
+      <a href="https://www.ebooksbrasil.org/adobeebook/dc_casmurro.pdf" target="_blank">
+        📖 Ler o livro completo (PDF)
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Livraria Online. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Quando o formulário for enviado:
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault(); // evitar envio padrão para servidor
+
+      // Esconder o formulário e mostrar os livros
+      document.getElementById('formulario-login').style.display = 'none';
+      document.getElementById('livros').style.display = 'block';
+    });
+  </script>
+</body>
+
+</html>

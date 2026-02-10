@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo de Livros</title>
+<style>
+  #catalogo { display: flex; flex-wrap: wrap; gap: 20px; }
+  .livro { border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center; }
+  .livro img { width: 150px; height: 220px; object-fit: cover; }
+  a, button { display: block; margin-top: 5px; text-decoration: none; color: #0066cc; cursor: pointer; }
+  button { background-color: #f0f0f0; border: 1px solid #ccc; padding: 5px; }
+</style>
+</head>
+<body>
+
+<input type="text" id="buscaLivro" placeholder="Buscar livro...">
+<div id="catalogo"></div>
+
+<script>
+const capaPadrao = "https://i.imgur.com/O5bMZrC.png";
+
+const livros = [
+  {
+    titulo: "Drácula",
+    autor: "Bram Stoker",
+    categoria: "Terror",
+    resumo: "Drácula é um romance de horror gótico sobre o vampiro Conde Drácula e suas tentativas de se mudar da Transilvânia para a Inglaterra.",
+    arquivo: "https://www.ebooksbrasil.org/adobeebook/draculap.pdf",
+    github: "https://github.com/seuusuario/dracula/raw/main/dracula.pdf",
+    imagem: "https://covers.openlibrary.org/b/id/8225636-L.jpg"
+  },
+  {
+    titulo: "Alice no País das Maravilhas",
+    autor: "Lewis Carroll",
+    categoria: "Fantasia",
+    resumo: "Alice segue um coelho e cai em um mundo fantástico cheio de personagens estranhos e aventuras surreais.",
+    arquivo: "https://www.ebooksbrasil.org/adobeebook/alice41.pdf",
+    github: "https://github.com/seuusuario/alice/raw/main/alice.pdf",
+    imagem: "https://covers.openlibrary.org/b/id/8107896-L.jpg"
+  },
+  {
+    titulo: "Frankenstein",
+    autor: "Mary Shelley",
+    categoria: "Terror",
+    resumo: "Um cientista cria um monstro a partir de partes de cadáveres, gerando consequências trágicas para ele e para a sociedade.",
+    arquivo: "https://www.ebooksbrasil.org/adobeebook/frankensteinp.pdf",
+    github: "https://github.com/seuusuario/frankenstein/raw/main/frankenstein.pdf",
+    imagem: "https://covers.openlibrary.org/b/id/10958385-L.jpg"
+  },
+  {
+    titulo: "Dom Casmurro",
+    autor: "Machado de Assis",
+    categoria: "Clássico",
+    resumo: "Romance brasileiro que narra a história de Bentinho e Capitu, explorando ciúmes, memória e suspeita de traição.",
+    arquivo: "https://www.ebooksbrasil.org/adobeebook/dc_casmurro.pdf",
+    github: "https://github.com/seuusuario/dom-casmurro/raw/main/dc_casmurro.pdf",
+    imagem: "https://covers.openlibrary.org/b/id/8319250-L.jpg"
+  }
+];
+
+const catalogo = document.getElementById("catalogo");
+const buscaInput = document.getElementById("buscaLivro");
+
+// Função para ler texto
+function lerTexto(texto) {
+  const fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = "pt-BR";
+  speechSynthesis.speak(fala);
+}
+
+function renderizarLivros(lista) {
+  catalogo.innerHTML = "";
+  lista.forEach((livro) => {
+    const div = document.createElement("div");
+    div.classList.add("livro");
+    div.innerHTML = `
+      <img src="${livro.imagem || capaPadrao}" alt="Capa de ${livro.titulo}">
+      <h3>${livro.titulo}</h3>
+      <p>Autor: ${livro.autor}</p>
+      <p>Categoria: ${livro.categoria}</p>
+      <a href="${livro.arquivo}" target="_blank">Abrir PDF</a>
+      <a href="${livro.github}" target="_blank">Abrir GitHub</a>
+      <button onclick="lerTexto('${livro.resumo}')">Ouvir livro</button>
+    `;
+    catalogo.appendChild(div);
+  });
+}
+
+// Busca por título
+buscaInput.addEventListener("input", () => {
+  const termo = buscaInput.value.toLowerCase();
+  const filtrados = livros.filter(l => l.titulo.toLowerCase().includes(termo));
+  renderizarLivros(filtrados);
+});
+
+// Inicializa catálogo
+renderizarLivros(livros);
+</script>
+
+</body>
+</html>

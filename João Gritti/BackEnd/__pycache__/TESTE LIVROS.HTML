@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Livraria ON | Livros de Terror e Aventura Online</title>
+    <meta name="description" content="Sua livraria online com os melhores livros de Terror e Aventura Adolescente. Cadastre-se e leia online!">
+  <style>
+    :root {
+      --cor-fundo: #f4f4f4;
+      --cor-carta: #fff;
+      --cor-texto: #333;
+      --cor-principal: #007bff;
+      --cor-secundaria: #28a745;
+      --cor-escuro-fundo: #2c2c2c;
+      --cor-escuro-carta: #3a3a3a;
+      --cor-escuro-texto: #ddd;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      margin: 0;
+      padding: 0;
+      transition: background-color .3s, color .3s;
+    }
+
+    body.dark-mode {
+      background-color: var(--cor-escuro-fundo);
+      color: var(--cor-escuro-texto);
+    }
+
+    /* ESTILOS PARA SIMULAR A BARRA DE NAVEGADOR */
+    header {
+      /* Mudei para cinza claro para simular a janela do navegador */
+      background-color: #eee; 
+      color: var(--cor-texto); 
+      text-align: center;
+      padding: 0 0 15px 0; /* Ajustado para encaixar a barra */
+      display: none;
+      position: relative;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Container da barra de navegador falsa */
+    .barra-navegador {
+      background-color: #ddd; /* Cor de fundo da barra superior */
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    /* Botões (Bolinhas) */
+    .bolinhas {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .vermelho { background-color: #ff5f56; }
+    .amarelo { background-color: #ffbd2e; }
+    .verde { background-color: #27c93f; }
+
+    /* Campo de Endereço Falso */
+    .endereco-falso {
+      flex-grow: 1; 
+      background-color: white;
+      color: #555;
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin-left: 15px;
+      text-align: center;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    body.dark-mode .endereco-falso {
+        background-color: #555;
+        color: #fff;
+    }
+    
+    /* FIM DOS ESTILOS DA BARRA DE NAVEGADOR */
+
+
+    header h1 {
+      margin: 15px 0 0; /* Adicionado margem superior para afastar da barra falsa */
+      font-size: 24px;
+    }
+    #buscaLivro, #selectCategoria {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      margin: 10px auto;
+      display: block;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #logout, #toggleTema {
+      position: absolute;
+      top: 60px; /* Ajustado para descer e ficar abaixo da barra falsa */
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 10; /* Garante que fique acima de outros elementos */
+    }
+    #logout {
+      right: 20px;
+      background-color: #dc3545;
+      color: white;
+    }
+    #logout:hover {
+      background-color: #b52a37;
+    }
+    #toggleTema {
+      left: 20px;
+      background-color: #555;
+      color: white;
+    }
+    #toggleTema:hover {
+      background-color: #444;
+    }
+
+    #catalogo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      display: none;
+    }
+
+    .livro {
+      background-color: var(--cor-carta);
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 200px;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s, background-color .3s, color .3s;
+    }
+    body.dark-mode .livro {
+      background-color: var(--cor-escuro-carta);
+      border: 1px solid #555;
+    }
+    .livro:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .livro img {
+      width: 100%;
+      height: 280px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .livro h3 {
+      font-size: 16px;
+      margin: 10px 0 5px;
+    }
+    .livro p {
+      font-size: 14px;
+      color: #555;
+      margin: 2px 0;
+    }
+    body.dark-mode .livro p {
+      color: #ccc;
+    }
+    a.leitura {
+      display: block;
+      margin: 10px auto;
+      padding: 8px 16px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 14px;
+      width: 150px;
+      background-color: var(--cor-secundaria);
+      color: white;
+    }
+    a.leitura:hover {
+      background-color: #1e7e34;
+    }
+
+    @media (max-width: 600px) {
+      .livro {
+        width: 45%;
+      }
+      .livro img {
+        height: 220px;
+      }
+      /* Ajuste a posição dos botões no mobile para não sumirem */
+      #logout { right: 10px; }
+      #toggleTema { left: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cadastro">
+  <h2>Cadastro / Login</h2>
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="senha" placeholder="Senha" required>
+  <button id="btnCadastrar">Cadastrar / Entrar</button>
+  <p id="mensagem"></p>
+</div>
+
+<header>
+  
+    <div class="barra-navegador">
+    <span class="bolinhas vermelho"></span>
+    <span class="bolinhas amarelo"></span>
+    <span class="bolinhas verde"></span>
+    <div class="endereco-falso">
+      <span>🌐</span> 
+      <span id="endereco-texto">livraria-online.com.br</span>
+    </div>
+  </div>
+    <h1>📚 Livraria ON</h1>
+  <button id="toggleTema">Modo Escuro</button>
+  <button id="logout">Logout</button>
+  <input type="text" id="buscaLivro" placeholder="Buscar livro...">
+  <select id="selectCategoria">
+    <option value="">Todas categorias</option>
+  </select>
+</header>
+
+<div id="catalogo"></div>
+
+<script>
+/* ================== LOGIN PERSISTENTE ================== */
+const cadastroDiv = document.getElementById("cadastro");
+const btnCadastrar = document.getElementById("btnCadastrar");
+const mensagem = document.getElementById("mensagem");
+const headerEl = document.querySelector("header");
+const logoutBtn = document.getElementById("logout");
+const toggleTemaBtn = document.getElementById("toggleTema");
+
+function mostrarLivraria() {
+  cadastroDiv.style.display = "none";
+  headerEl.style.display = "block";
+  document.getElementById("catalogo").style.display = "flex";
+}
+
+// Verificar login persistente
+const usuarioLogado = localStorage.getItem("usuarioLogado");
+if (usuarioLogado) {
+  mostrarLivraria();
+}
+
+/* ================== CADASTRO / LOGIN ================== */
+btnCadastrar.addEventListener("click", () => {
+  const nome = document.getElementById("nome").value || "Usuário";
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  if (!email || !senha) {
+    mensagem.style.color = "red";
+    mensagem.innerText = "Preencha email e senha!";
+    return;
+  }
+
+  let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+  const usuarioExistente = usuarios.find(u => u.email === email);
+
+  if (usuarioExistente) {
+    if (usuarioExistente.senha !== senha) {
+      mensagem.style.color = "red";
+      mensagem.innerText = "Senha incorreta!";
+      return;
+    }
+    // Login existente
+    localStorage.setItem("usuarioLogado", JSON.stringify(usuarioExistente));
+    mostrarLivraria();
+  } else {
+    // Cadastro novo
+    const novoUsuario = { nome, email, senha };
+    usuarios.push(novoUsuario);
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    localStorage.setItem("usuarioLogado", JSON.stringify(novoUsuario));
+    mostrarLivraria();
+  }
+});
+
+// Logout
+logoutBtn.addEventListener("click", () => {
+  localStorage.removeItem("usuarioLogado");
+  location.reload();
+});
+
+// Alternar tema escuro/claro
+toggleTemaBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDarkMode = document.body.classList.contains("dark-mode");
+  toggleTemaBtn.innerText = isDarkMode ? "Modo Claro" : "Modo Escuro";
+});
+
+
+/* ================== LIVRARIA ================== */
+const livros = [
+  { titulo: "Drácula", autor: "Bram Stoker", categoria: "Terror", imagem: "https://covers.openlibrary.org/b/id/8225636-L.jpg", arquivo: "https://www.ebooksbrasil.org/adobeebook/draculap.pdf" },
+  { titulo: "Frankenstein", autor: "Mary Shelley", categoria: "Terror", imagem: "https://covers.openlibrary.org/b/id/10958385-L.jpg", arquivo: "https://www.agr-tc.pt/bibliotecadigital/aetc/download/565/Frankenstein%20-%20Mary%20Shelley.pdf" },
+  { titulo: "Percy Jackson e o Ladrão de Raios", autor: "Rick Riordan", categoria: "Aventura Adolescente", imagem: "https://covers.openlibrary.org/b/id/8155432-L.jpg", arquivo: "https://clubdelivros.wordpress.com/wp-content/uploads/2013/09/percy-jackson-e-os-olimpianos_-o-ladrao-de-raios-vol-1-rick-riordan.pdf" },
+  { titulo: "Harry Potter e a Pedra Filosofal", autor: "J.K. Rowling", categoria: "Aventura Adolescente", imagem: "https://covers.openlibrary.org/b/id/7888781-L.jpg", arquivo: "https://static.tumblr.com/kvvdpco/ZNXm8ij2e/j.k._rowling_-_1_-_harry_potter_e_a_pedra_filosofal.pdf" },
+  { titulo: "Jogos Vorazes", autor: "Suzanne Collins", categoria: "Aventura Adolescente", imagem: "https://covers.openlibrary.org/b/id/8128691-L.jpg", arquivo: "https://aestantedavida.files.wordpress.com/2014/09/jogos-vorazes-livro-01.pdf" },
+  { titulo: "A Viagem do Peregrino da Alvorada", autor: "C.S. Lewis", categoria: "Aventura Adolescente", imagem: "https://covers.openlibrary.org/b/id/8231995-L.jpg", arquivo: "https://cdn.bookey.app/files/pdf/book/pt/a-viagem-do-peregrino-da-alvorada.pdf" }
+];
+
+const catalogo = document.getElementById("catalogo");
+const buscaInput = document.getElementById("buscaLivro");
+const selectCategoria = document.getElementById("selectCategoria");
+
+// Preencher opções de categoria dinamicamente
+const categorias = [...new Set(livros.map(l => l.categoria))];
+categorias.forEach(cat => {
+  const opt = document.createElement("option");
+  opt.value = cat;
+  opt.innerText = cat;
+  selectCategoria.appendChild(opt);
+});
+
+function renderizarLivros(lista) {
+  catalogo.innerHTML = "";
+  lista.forEach(livro => {
+    const div = document.createElement("div");
+    div.classList.add("livro");
+
+    div.innerHTML = `
+      <img src="${livro.imagem}" alt="Capa de ${livro.titulo}" onclick="window.open('${livro.arquivo}', '_blank')">
+      <h3>${livro.titulo}</h3>
+      <p>Autor: ${livro.autor}</p>
+      <p>Categoria: ${livro.categoria}</p>
+      <a class="leitura" href="${livro.arquivo}" target="_blank">📖 Ler Livro</a>
+    `;
+    catalogo.appendChild(div);
+  });
+}
+
+buscaInput.addEventListener("input", filtrar);
+selectCategoria.addEventListener("change", filtrar);
+
+function filtrar() {
+  const termo = buscaInput.value.toLowerCase();
+  const cat = selectCategoria.value;
+  const filtrados = livros.filter(l => {
+    const correspondeTitulo = l.titulo.toLowerCase().includes(termo);
+    const correspondeCat = cat ? l.categoria === cat : true;
+    return correspondeTitulo && correspondeCat;
+  });
+  renderizarLivros(filtrados

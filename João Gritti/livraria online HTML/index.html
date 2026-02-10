@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livraria Online</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    header { background: #4CAF50; color: white; padding: 1rem; text-align: center; }
+    .catalogo { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+      gap: 1.5rem; 
+      padding: 2rem; 
+    }
+    .livro { 
+      background: white; 
+      padding: 1rem; 
+      border-radius: 10px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+      text-align: center; 
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .livro:hover { transform: translateY(-5px); }
+    .livro img { 
+      width: 100%; 
+      height: 300px; 
+      object-fit: cover; 
+      border-radius: 8px; 
+    }
+    .livro h3 { margin: 0.7rem 0; font-size: 1.1rem; }
+    .livro p { margin: 0.3rem 0; font-size: 0.9rem; color: #333; }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+    }
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content img {
+      width: 50%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal button {
+      background: #4CAF50; 
+      color: white; 
+      border: none; 
+      padding: 0.5rem 1rem; 
+      border-radius: 5px; 
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .modal button:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Minha Livraria Online</h1>
+  </header>
+
+  <main>
+    <section class="catalogo" id="catalogo"></section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalLivro" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharModal()">&times;</span>
+      <h2 id="tituloModal"></h2>
+      <img id="capaModal" src="" alt="Capa do livro">
+      <p id="autorModal"></p>
+      <button id="abrirPDF">Abrir PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const capaPadrao = "https://i.imgur.com/O5bMZrC.png";
+
+    const livros = [
+      { titulo: "Drácula", autor: "Bram Stoker", categoria: "Terror", arquivo: "https://www.ebooksbrasil.org/adobeebook/draculap.pdf", imagem: "https://covers.openlibrary.org/b/id/8225636-L.jpg" },
+      { titulo: "Alice no País das Maravilhas", autor: "Lewis Carroll", categoria: "Fantasia", arquivo: "https://www.ebooksbrasil.org/adobeebook/alice41.pdf", imagem: "https://covers.openlibrary.org/b/id/8107896-L.jpg" },
+      { titulo: "Frankenstein", autor: "Mary Shelley", categoria: "Terror", arquivo: "https://www.ebooksbrasil.org/adobeebook/frankensteinp.pdf", imagem: "https://covers.openlibrary.org/b/id/10958385-L.jpg" },
+      { titulo: "Dom Casmurro", autor: "Machado de Assis", categoria: "Clássico", arquivo: "https://www.ebooksbrasil.org/adobeebook/dc_casmurro.pdf", imagem: "https://covers.openlibrary.org/b/id/8319250-L.jpg" }
+      // pode adicionar mais livros aqui
+    ];
+
+    const catalogo = document.getElementById("catalogo");
+
+    livros.forEach((livro, index) => {
+      const div = document.createElement("div");
+      div.classList.add("livro");
+      div.innerHTML = `
+        <img src="${livro.imagem}" alt="Capa de ${livro.titulo}" 
+             onerror="this.onerror=null;this.src='${capaPadrao}';">
+        <h3>${livro.titulo}</h3>
+        <p><strong>Autor:</strong> ${livro.autor}</p>
+        <p><strong>Categoria:</strong> ${livro.categoria}</p>
+      `;
+      div.onclick = () => abrirModal(livro);
+      catalogo.appendChild(div);
+    });
+
+    const modal = document.getElementById("modalLivro");
+    const tituloModal = document.getElementById("tituloModal");
+    const capaModal = document.getElementById("capaModal");
+    const autorModal = document.getElementById("autorModal");
+    const btnPDF = document.getElementById("abrirPDF");
+
+    function abrirModal(livro) {
+      tituloModal.innerText = livro.titulo;
+      capaModal.src = livro.imagem;
+      autorModal.innerText = "Autor: " + livro.autor;
+      btnPDF.onclick = () => window.open(livro.arquivo, "_blank");
+      modal.style.display = "block";
+    }
+
+    function fecharModal() {
+      modal.style.display = "none";
+    }
+
+    // fecha modal clicando fora
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

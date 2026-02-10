@@ -1,0 +1,25 @@
+body {
+  background-color:aqua ;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color:#16a085 ;
+}
+
+img {
+  display: block;
+  margin: 20px auto;
+}
+
+ul li {
+  color:coral ;
+}
+
+p {
+  padding: 100px;
+  border: 10px solid #ccc;
+  width: 60%;
+  margin: 0 auto 20px;
+}
